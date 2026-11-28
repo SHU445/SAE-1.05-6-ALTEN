@@ -17,10 +17,16 @@ footer ul {
     text-align: center;   
 }
 
-footer a {
+footer a .titre {
     color: #fff;
     text-decoration: none;
     font-weight: bold;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: italic;
 }
 
 footer a:hover {
@@ -62,7 +68,7 @@ footer .logoIUT {
     border-radius: 50%;
     background-color: #fff;
     color: #2f3b48;
-    font-size: 22px;
+    font-size: 25px;
 }
 
 @media screen and (min-width: 992px) {
