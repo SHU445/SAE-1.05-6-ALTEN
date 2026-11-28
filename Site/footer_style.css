@@ -1,0 +1,79 @@
+footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 30px 20px;
+    background-color: #788896;
+    boder-bottom: 36px solid #566475;
+    color: #fff;
+}
+
+footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    line-height: 1.9;
+    text-align: center;   
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer .titre {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+footer .logoAlten {
+    height: 160px;
+}
+
+.partenaire {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+footer .logoIUT {
+    width: 190px;
+    background-color: transparent;
+}
+
+.reseaux {
+    display: flex;
+    gap: 6px;
+}
+
+.reseaux i {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #2f3b48;
+    font-size: 22px;
+}
+
+@media screen and (min-width: 992px) {
+    footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 30px 40px 30px 90px;
+    }
+
+    footer ul {
+        text-align: left;
+    }
+}

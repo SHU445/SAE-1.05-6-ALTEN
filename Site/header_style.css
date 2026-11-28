@@ -1,0 +1,53 @@
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 30px;
+}
+
+.logoAlten {
+    width: auto;
+    height: 105px;
+}
+
+.logoIUT {
+    width: 100px;
+    height: auto;
+    position: 8px 14px;
+    background-color: #fff;
+}
+
+header nav {
+    order: 3;
+    width: 100%;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+}
+
+header a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+@media screen and (min-width: 992px) {
+    /* to complete */
+    header nav {
+        order: 0;
+        width: auto;
+        flex: 1;
+        margin : 0 60px
+    }
+
+    header ul {
+        justify-content: space-between;
+    }
+}
