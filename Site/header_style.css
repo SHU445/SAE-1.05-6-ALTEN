@@ -1,38 +1,92 @@
 header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: center;
     padding: 8px 30px;
+    background-color: #ffffff;
+    box-shadow: 0px 10px 5px 0 #0000001a;
 }
 
-.logoAlten {
+header .logoAlten, header .logoIUT,
+    header nav, header ul {
+        animation: linear both;
+        animation-timeline: scroll();
+        animation-range: 0px 120px;
+    }
+
+header .logoAlten {
     width: auto;
     height: 105px;
+    animation-name: logoAlten;
 }
 
-.logoIUT {
-    width: 100px;
+header .logoIUT {
+    order: 1;
+    width: 160px;
     height: auto;
     position: 8px 14px;
-    background-color: #fff;
+    background-color: none;
+    padding-left: 8px;
+    animation-name: logoIUT;
+}
+
+.homeIcon {
+    font-size: 1.5rem;
+    vertical-align: middle;}
+
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+}
+
+.burger {
+    order: 2;
+    margin-left: auto;
+    padding: 8px;
+    cursor: pointer;
+    font-size: 2rem;
+}
+
+.menu-toggle:focus-visible + .burger {
+    outline: 2px solid #000;
 }
 
 header nav {
     order: 3;
     width: 100%;
+    display: none;
+    animation-name: marges;
+}
+
+.menu-toggle:checked ~ nav {
+    display: block;
 }
 
 header ul {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto auto;
     justify-content: center;
-    gap: 40px;
+    align-items: center;
+    column-gap: 24px;
     padding: 0;
+    margin: 0;
+    animation-name: espaces;
+}
+
+header ul li:not(:first-child) {
+    grid-column: 2;
 }
 
 header a {
+    display: block;
+    padding: 6px 0;
     text-decoration: none;
     color: black;
     font-weight: bold;
@@ -40,6 +94,47 @@ header a {
 
 @media screen and (min-width: 992px) {
     /* to complete */
+
+    header .logoAlten, header .logoIUT,
+    header nav, header ul {
+        animation: linear both;
+        animation-timeline: scroll();
+        animation-range: 0px 120px;
+    }
+
+    header .logoAlten {
+        animation-name: logoAlten;
+    }
+
+    header .logoIUT {
+        animation-name: logoIUT;
+    }
+
+    header nav {
+        animation-name: marges;
+    }
+
+    header ul {
+        animation-name: espaces;
+    }
+
+    header {
+        padding: 8px 30px;
+    }
+
+    header .logoAlten {
+        height: 105px;
+    }
+
+    header .logoIUT {
+        order: 3;
+        width: 170px;
+    }
+
+    .menu-toggle, .burger {
+        display: none;
+    }
+
     header nav {
         order: 0;
         width: auto;
@@ -47,7 +142,53 @@ header a {
         margin : 0 60px
     }
 
+    header nav {
+        order: 2;
+        display: block;
+        width: auto;
+        flex: 1;
+    }
+
     header ul {
-        justify-content: space-between;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        gap: 62px;
+    }
+
+    header a {
+        padding: 0;
+    }
+
+    header ul li:first-child {
+        margin-right: -16px;
+    }
+}
+
+@keyframes retrecir {
+    to {
+        height: 92%;
+    }
+}
+
+@keyframes logoAlten {
+    to {
+        height: 70px;
+    }
+}
+
+@keyframes logoIUT {
+    to {
+        width: 110px;
+    }
+}
+@keyframes marges {
+    to {
+        margin: 0 16px;
+    }
+}
+@keyframes espaces {
+    to {
+        gap: 28px;
     }
 }
