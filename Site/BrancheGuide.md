@@ -9,6 +9,13 @@
 
 ## Nommer sa branche
 
+| Préfixe     | Usage                       | Exemple                     |
+|-------------|-----------------------------|-----------------------------|
+| `feature/`  | Nouvelle fonctionnalité     | `feature/page-connexion`    |
+| `fix/`      | Correction de bug           | `fix/calcul-total`          |
+| `docs/`     | Documentation               | `docs/installation`         |
+| `refactor/` | Réorganisation du code      | `refactor/module-paiement`  |
+
 Noms courts, en minuscules, sans espaces ni accents ou juste le blaze faite pas trop chier.
 
 ## Le cycle de travail
@@ -31,8 +38,8 @@ git switch -c feature/ma-tache
 ```bash
 git status                  # voir ce qui a changé
 git diff                    # relire les modifications
-git add chemin/du/fichier   # choisir ce qu'on enregistre
-git commit -m "Ajoute le formulaire de connexion"
+git add chemin/du/fichier   # choisir ce qu'on enregistre ou  : add . pour sélectionner tout ce qui à été modifié
+git commit -m "commentaire du commit"
 ```
 
 ### 4. Publier la branche
@@ -49,6 +56,7 @@ Sur GitHub : **Compare & pull request**, ou onglet **Pull requests** > **New pul
 - Base : `main`. Compare : votre branche.
 - Décrivez ce qui change, pourquoi, et comment le tester.
 - Demandez une relecture.
+- prévenez sur le groupe comme ça y en à un il bouge son cul à valider
 
 ### 6. Après la fusion, nettoyer
 
