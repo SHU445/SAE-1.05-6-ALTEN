@@ -1,0 +1,599 @@
+:root {
+    --vert: #57a773;
+    --bleu: #2176ae;
+    --bleu-clair: #d2e3ee;
+    --trait: #a7b3bf;
+    --fonce: #26364a;
+}
+
+body {
+    overflow-x: clip;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    color: #000;
+    line-height: 1.45;
+}
+
+main img {
+    display: block;
+    max-width: 100%;
+}
+
+main hr {
+    border: none;
+    border-top: 2px solid var(--trait);
+    margin: 32px 0;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 1.3rem;
+    font-style: italic;
+}
+
+.centre {
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+.retrait,
+.intro-gauche {
+    margin: 12px 0;
+}
+
+.bouton {
+    display: block;
+    width: fit-content;
+    padding: 14px 28px;
+    border-radius: 6px;
+    background-color: var(--vert);
+    color: #fff;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.bouton:hover {
+    background-color: #468a5e;
+}
+
+.bouton-petit {
+    padding: 10px 24px;
+    font-size: 1rem;
+}
+
+.bouton-centre {
+    margin: 32px auto 0;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    margin: 0 0 20px;
+}
+
+.nombre {
+    align-self: flex-start;
+    color: var(--vert);
+    font-size: 2.8rem;
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+/* légende et précision alignées à droite, sous le nombre */
+.legende,
+.precision {
+    align-self: flex-end;
+    text-align: right;
+}
+
+.legende {
+    font-size: 0.95rem;
+}
+
+.precision {
+    color: var(--bleu);
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.entete {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.photo-siege {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    margin: 16px 0;
+}
+
+.intro {
+    margin: 0 0 20px;
+    text-align: center;
+    font-style: italic;
+}
+
+.duo figure {
+    margin: 0 0 24px;
+}
+
+.duo figure img {
+    width: 100%;
+    max-width: 320px;
+    height: 200px;
+    object-fit: cover;
+    margin: 0 auto 12px;
+}
+
+.duo figcaption {
+    font-size: 0.95rem;
+}
+
+.conclusion {
+    margin: 8px 0 0;
+    text-align: center;
+    font-style: italic;
+}
+
+.donut-bloc {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    margin: 0 auto 32px;
+}
+
+/* boutons radio cachés (mais utilisables au clavier) */
+.choix {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* chaque part est un label qui recouvre tout l'anneau */
+.part {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;           /* seul le dessin de la part réagit */
+}
+
+.part path {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+
+.part svg {
+    transition: transform 0.25s ease;
+}
+
+/* survol ou focus clavier : petit décalage vers le haut */
+.part:hover svg,
+.choix:focus-visible + .part svg {
+    transform: translateY(-8px);
+}
+
+/* part cliquée : elle s'étend vers le centre de l'anneau */
+.etendu {
+    opacity: 0;
+    pointer-events: none !important;
+}
+
+.choix:checked + .part .etendu {
+    opacity: 1;
+    pointer-events: auto !important;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}
+
+.choix:checked + .part:hover svg {
+    transform: translateY(-4px);
+}
+
+/* nom de la section, au centre */
+.nom {
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 0 26%;
+    box-sizing: border-box;
+    color: var(--bleu);
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: none;
+}
+
+#s1:checked ~ .nom1,
+#s2:checked ~ .nom2,
+#s3:checked ~ .nom3,
+#s4:checked ~ .nom4,
+#s5:checked ~ .nom5,
+#s6:checked ~ .nom6,
+#s7:checked ~ .nom7,
+#s8:checked ~ .nom8,
+#s9:checked ~ .nom9,
+#s10:checked ~ .nom10 {
+    display: flex;
+}
+
+.agence {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: fit-content;
+    min-width: 240px;
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid var(--bleu);
+    background-color: var(--bleu-clair);
+    font-style: normal;
+    font-size: 0.9rem;
+}
+
+.agence strong {
+    font-size: 1.1rem;
+    font-weight: normal;
+}
+
+.agence a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.agence a:hover {
+    text-decoration: underline;
+}
+
+.agence a + a {
+    margin-top: 10px;
+}
+
+.carte-france {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.carte-france img {
+    width: 100%;
+    height: auto;
+}
+
+.point {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 12px;
+    height: 12px;
+    transform: translate(-50%, -50%);
+    border: 2px solid #8b99a8;
+    border-radius: 50%;
+    background-color: #fff;
+}
+
+.point.grenoble {
+    border-color: #e6c800;
+}
+
+.labels ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.labels li {
+    padding: 16px;
+    border: 2px solid #c3d0dc;
+    background-color: #fff;
+}
+
+.filiales details {
+    background-color: var(--bleu);
+    color: #fff;
+}
+
+.filiales summary {
+    padding: 10px 16px;
+    background-color: var(--fonce);
+    font-style: italic;
+    cursor: pointer;
+}
+
+.filiales ul {
+    margin: 0;
+    padding: 12px 16px 16px 32px;
+    list-style: none;
+    line-height: 1.7;
+}
+
+.titre-contacts {
+    margin: 16px 0 24px;
+    font-size: 1.7rem;
+    font-style: normal;
+    text-align: center;
+}
+
+.contacts label {
+    display: block;
+    margin-bottom: 4px;
+    color: #4d5d6c;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.contacts select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #c3d0dc;
+    border-radius: 4px;
+    background-color: #fff;
+    font: inherit;
+}
+
+.retours {
+    margin-top: 24px;
+}
+
+.bandeau {
+    box-sizing: border-box;
+    width: 100vw;
+    margin: 0 0 24px calc(50% - 50vw);
+    padding: 24px 16px;
+    border: 1px solid var(--bleu);
+    background-color: var(--bleu-clair);
+    color: var(--fonce);
+    font-size: 1.3rem;
+    font-style: normal;
+    text-align: center;
+}
+
+.liste-avis {
+    display: grid;
+    gap: 24px;
+}
+
+.avis {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    grid-template-areas:
+        "avatar texte"
+        ".      etoiles";
+    gap: 8px 12px;
+    align-items: center;
+}
+
+.avatar {
+    grid-area: avatar;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #e5eaf0;
+    color: #98a6b5;
+    font-size: 1.8rem;
+}
+
+.texte-avis {
+    grid-area: texte;
+    margin: 0;
+    padding: 8px 12px;
+    border: 2px solid #c3d0dc;
+    border-radius: 3px;
+    background-color: #fff;
+    color: #8d9aa8;
+}
+
+.etoiles {
+    grid-area: etoiles;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.chiffres .duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.chiffres .duo > :first-child {
+    padding-right: 10px;
+}
+
+.chiffres .duo > :last-child {
+    padding-left: 12px;
+    border-left: 2px solid var(--trait);
+}
+
+.chiffres h2 {
+    font-size: 1rem;
+}
+
+.chiffres .donut-bloc {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+
+.chiffres .nom {
+    padding: 0 29%;
+    font-size: 0.6rem;
+}
+
+.chiffres .stat {
+    margin-bottom: 14px;
+}
+
+.chiffres .nombre {
+    font-size: 1.5rem;
+}
+
+.chiffres .legende {
+    font-size: 0.7rem;
+}
+
+.chiffres .precision {
+    font-size: 0.65rem;
+}
+
+@media screen and (min-width: 992px) {
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .retrait,
+    .intro-gauche {
+        margin-left: 45px;
+        max-width: 700px;
+    }
+
+    .entete {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .entete h2 {
+        margin: 0;
+    }
+
+    .photo-siege {
+        height: 260px;
+    }
+
+    .chiffres .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+     .chiffres .duo > :first-child {
+        padding-right: 36px;
+    }
+
+    .chiffres .duo > :last-child {
+        padding-left: 36px;
+    }
+
+    .chiffres h2 {
+        font-size: 1.5rem;
+    }
+
+    .chiffres .donut-bloc {
+        max-width: 300px;
+    }
+
+    .chiffres .nom {
+        font-size: 1.05rem;
+    }
+
+    .chiffres .nombre {
+        font-size: 3.2rem;
+    }
+
+    .duo {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .duo > :first-child {
+        padding-right: 36px;
+    }
+
+    .duo > :last-child {
+        padding-left: 36px;
+        border-left: 2px solid var(--trait);
+    }
+
+    .duo figure {
+        margin-bottom: 20px;
+    }
+
+    .duo figcaption {
+        font-size: 0.9rem;
+    }
+
+    .ca .stat {
+        margin-left: 24px;
+    }
+
+    .nombre {
+        font-size: 3.2rem;
+    }
+
+    .presence-grille {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 40px;
+        align-items: start;
+    }
+
+    .colonne-droite .stat {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .colonne-droite .nombre,
+    .colonne-droite .legende,
+    .colonne-droite .precision {
+        align-self: center;
+        text-align: center;
+    }
+
+    .colonne-gauche .stat {
+        margin-left: 24px;
+    }
+
+    .contacts {
+        padding-left: 20px;
+    }
+
+    .labels ul {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .filiales details {
+        width: 70%;
+    }
+
+    .liste-avis {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .avis {
+        grid-template-columns: 56px 1fr 170px;
+        grid-template-areas: "avatar texte etoiles";
+        gap: 24px;
+    }
+
+    .etoiles {
+        font-size: 1.7rem;
+    }
+}

@@ -72,7 +72,7 @@ footer .logoIUT {
 }
 
 .reseaux a {
-    text-decoration: none;
+    text-decoration: none !important;
 }
 
 @media screen and (min-width: 992px) {

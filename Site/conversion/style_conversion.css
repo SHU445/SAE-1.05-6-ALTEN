@@ -1,0 +1,305 @@
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+    color: #000;
+    line-height: 1.45;
+}
+
+main img {
+    display: block;
+    max-width: 100%;
+}
+
+main hr {
+    border: none;
+    border-top: 2px solid #a7b3bf;
+    margin: 32px 0;
+}
+
+h1 {
+    margin: 0 0 16px;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 20px;
+    font-size: 1.3rem;
+}
+
+.accroche {
+    font-style: italic;
+    font-weight: bold;
+}
+
+.image-principale {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.stage h2 {
+    margin-top: 40px;
+    font-size: 1.5rem;
+    font-style: italic;
+}
+
+.bouton {
+    display: block;
+    width: fit-content;
+    margin: 24px auto 0;
+    padding: 16px 32px;
+    border-radius: 6px;
+    background-color: #57a773;
+    color: #fff;
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.bouton:hover {
+    background-color: #468a5e;
+}
+
+.metiers article + article {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 2px solid #a7b3bf;
+}
+
+.metiers img {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin: 0 auto 20px;
+}
+
+.cartes {
+    display: grid;
+    gap: 24px;
+
+}
+
+.carte {
+    padding: 16px;
+    background-color: #2176ae;
+}
+
+.carte h3 {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.carte p {
+    margin: 12px 0 8px;
+}
+
+.carte img {
+    display: block;
+    object-fit: cover;
+}
+
+@media screen and (max-width: 991px) {
+    .cartes {
+        margin-bottom: 80px;        /* place pour l'image de la dernière carte */
+    }
+
+    /* chaque carte : titre sur toute la largeur, puis texte + image côte à côte */
+    .carte {
+        display: grid;
+        column-gap: 12px;
+        row-gap: 8px;
+        align-items: start;
+    }
+
+    .carte h3 {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+
+    .carte p {
+        grid-row: 2;
+        margin: 0;
+    }
+
+    /* image : en bas de la ligne, elle dépasse de 60 px sous la carte */
+    .carte img {
+        grid-row: 2;
+        position: relative;
+        z-index: 1;                 /* passe au-dessus de la carte suivante */
+        width: 130px;
+        height: 150px;
+        align-self: end;
+        margin-bottom: -76px;       /* 60 px de dépassement + 16 px de padding */
+    }
+
+    /* image à GAUCHE, texte à droite */
+    .aero,
+    .energie {
+        grid-template-columns: 130px 1fr;
+    }
+
+    .aero img,
+    .energie img {
+        grid-column: 1;
+    }
+
+    .aero p,
+    .energie p {
+        grid-column: 2;
+    }
+
+    /* image à DROITE, texte à gauche */
+    .transport,
+    .sante {
+        grid-template-columns: 1fr 130px;
+    }
+
+    .transport img,
+    .sante img {
+        grid-column: 2;
+    }
+
+    .transport p,
+    .sante p {
+        grid-column: 1;
+    }
+
+    /* le titre se décale pour laisser la place à l'image de la carte du dessus */
+    .transport h3,
+    .sante h3 {
+        margin-left: 142px;         /* image à gauche au-dessus */
+    }
+
+    .energie h3 {
+        margin-right: 142px;        /* image à droite au-dessus */
+    }
+}
+
+
+@media screen and (min-width: 992px) {
+    h1 {
+        font-size: 2.3rem;
+    }
+
+    .accroche {
+        max-width: 520px;
+        margin-left: 45px;
+    }
+
+    .image-principale {
+        height: 280px;
+    }
+
+    /* texte à gauche, bouton à droite */
+    .stage {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 40px;
+        align-items: start;
+    }
+
+    .stage h2 {
+        grid-column: 1 / -1;
+        font-size: 1.9rem;
+    }
+
+    .stage div {
+        max-width: 540px;
+    }
+
+    .bouton {
+        margin: 16px 0 0;
+    }
+
+    /* deux colonnes séparées par un trait */
+    .metiers {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .metiers article {
+        display: flex;
+        flex-direction: column;
+        padding-right: 36px;
+    }
+
+    .metiers article + article {
+        margin: 0;
+        padding: 0 0 0 36px;
+        border-top: none;
+        border-left: 2px solid #a7b3bf;
+    }
+
+    .metiers article + article img {
+        max-width: 100%;
+        margin: auto 0 0;           /* image calée en bas de colonne */
+    }
+
+    /* cartes : largeurs et hauteurs de la maquette, images posées librement */
+    .cartes {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-start;
+        row-gap: 85px;
+        margin-bottom: 110px;
+    }
+
+    .carte {
+        position: relative;
+        box-sizing: border-box;
+        padding: 16px;
+        min-height: 0;
+    }
+
+    .carte h3 {
+        font-size: 1.15rem;
+    }
+
+    .carte img {
+        position: absolute;
+        z-index: 1;
+        margin: 0;
+        height: auto;
+    }
+
+    .aero      { width: 48.3%; height: 207px; }
+    .transport { width: 47.2%; height: 153px; }
+    .energie   { width: 52.8%; height: 143px; }
+    .sante     { width: 42.9%; height: 206px; margin-top: -21px; }
+
+    /* fusée : dépasse à droite et en bas */
+    .aero img {
+        top: 95px;
+        right: -21px;
+        width: 170px;
+        height: 207px;
+    }
+
+    /* train : à droite, dépasse seulement en bas */
+    .transport img {
+        top: 103px;
+        right: 30px;
+        width: 203px;
+        height: 142px;
+        object-position: bottom;
+    }
+
+    /* centrale : un peu à gauche du centre, dépasse en bas */
+    .energie img {
+        top: 109px;
+        left: 113px;
+        width: 274px;
+        height: 168px;
+    }
+
+    /* santé : à gauche, dépasse en bas */
+    .sante img {
+        top: 138px;
+        left: 20px;
+        width: 111px;
+        height: 167px;
+    }
+}
