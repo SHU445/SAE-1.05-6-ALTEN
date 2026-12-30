@@ -11,6 +11,8 @@ main section {
 } 
 
 main section img{
+    height: 320px;
+    object-fit: cover;
     width: 55%;
     flex-shrink: 0;
     box-sizing: border-box;
@@ -21,7 +23,31 @@ main section img{
 }
 
 main section div{
+    width: 100%;
     background-color: rgb(39, 68, 87);
     border: 2px solid gray;
-    margin-left: -60px;
+    box-sizing: border-box;
+    min-height: 320px;
+}
+
+main section.gauche{
+    display: flex;
+    flex-direction: row-reverse;
+}
+main section.gauche div {
+    margin: 60px 0 0 -60px;
+    padding: 40px 30px 40px 90px;
+}
+
+main section.droite img {
+    margin-top: 60px;
+}
+main section.droite div {
+    margin-right : -60px;
+    padding: 40px 90px 40px 30px;
+}
+
+main section div h3, 
+main section div p {
+    color: white;
 }
