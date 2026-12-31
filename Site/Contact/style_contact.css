@@ -1,0 +1,262 @@
+:root {
+    --vert: #57a773;
+    --bleu: #2176ae;
+    --bleu-clair: #d2e3ee;
+    --fonce: #26364a;
+}
+
+body {
+    overflow-x: clip;
+}
+
+main {
+    color: #000;
+    line-height: 1.45;
+}
+
+.vert {
+    color : var(--vert);
+}
+
+.vide {
+    color : white;
+}
+
+h1 {
+    margin: 0;
+    padding: 24px 16px 28px;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    text-align: center;
+}
+
+h2 {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+}
+
+/* ---------- Bande colorée pleine largeur ---------- */
+/* Les couleurs sont des variables : on ne change que leurs valeurs sur écran */
+.bande {
+    --fond: var(--bleu-clair);
+    --texte: var(--fonce);
+    --ligne: #a7b3bf;
+    --champ-fond: #fff;
+    --champ-bord: #c3d0dc;
+    --champ-texte: var(--fonce);
+    --placeholder: #8d9aa8;
+    --avatar-fond: #e5eaf0;
+    --avatar-icone: #98a6b5;
+    --titre-fond: #fff;
+    --titre-texte: var(--fonce);
+
+    padding: 8px 16px 40px;
+    border-top: 2px solid var(--bleu);
+    border-bottom: 2px solid var(--bleu);
+    background-color: var(--fond);
+    color: var(--texte);
+}
+
+.contenu {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.bande hr {
+    border: none;
+    border-top: 2px solid var(--ligne);
+    margin: 24px 0;
+}
+
+/* ---------- Retours de stages ---------- */
+.bandeau {
+    margin-bottom: 24px;
+    padding: 10px 16px;
+    border: 2px solid var(--bleu);
+    background-color: var(--titre-fond);
+    color: var(--titre-texte);
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.liste-avis {
+    display: grid;
+    gap: 20px;
+}
+
+.avis {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    grid-template-areas:
+        "avatar texte"
+        "avatar etoiles";
+    gap: 6px 14px;
+    align-items: center;
+}
+
+.avatar {
+    grid-area: avatar;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: var(--avatar-fond);
+    color: var(--avatar-icone);
+    font-size: 2.2rem;
+}
+
+.texte-avis {
+    grid-area: texte;
+    margin: 0;
+    padding: 10px 12px;
+    border: 2px solid var(--champ-bord);
+    background-color: var(--champ-fond);
+    color: var(--placeholder);
+}
+
+.etoiles {
+    grid-area: etoiles;
+    color: #000;
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+}
+
+/* ---------- Formulaire ---------- */
+/* mobile : trait de séparation entre les avis et le formulaire */
+.formulaire {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ligne);
+}
+
+.ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.champ {
+    margin-bottom: 24px;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border: 2px solid var(--champ-bord);
+    border-radius: 3px;
+    background-color: var(--champ-fond);
+    color: var(--champ-texte);
+    font: inherit;
+    font-size: 1rem;
+}
+
+.champ ::placeholder {
+    color: var(--placeholder);
+    opacity: 1;
+}
+
+.champ textarea {
+    resize: vertical;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+    outline: 2px solid var(--vert);
+    outline-offset: 1px;
+}
+
+.envoyer {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 3px;
+    background-color: var(--bleu);
+    color: #fff;
+    font: inherit;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.envoyer:hover {
+    background-color: #1a5f8c;
+}
+
+/* =========================================================
+   ÉCRAN (ordinateur) : fond foncé, deux colonnes
+   ========================================================= */
+@media screen and (min-width: 992px) {
+    h1 {
+        padding: 32px 16px 36px;
+        font-size: 2.6rem;
+    }
+
+    .bande {
+        --fond: #0e3a57;
+        --texte: #fff;
+        --ligne: #b9c6d2;
+        --champ-fond: #2b3a4b;
+        --champ-bord: #8a98a6;
+        --champ-texte: #fff;
+        --placeholder: #9aa7b4;
+        --avatar-fond: #5c6b7c;
+        --avatar-icone: #aab6c3;
+        --titre-fond: #0c2236;
+        --titre-texte: #fff;
+
+        padding-bottom: 56px;
+    }
+
+    .colonnes {
+        display: grid;
+        grid-template-columns: 5fr 6fr;
+        column-gap: 80px;
+        align-items: start;
+        padding: 56px 0;
+    }
+
+    .bandeau {
+        margin-top: 8px;
+        font-size: 1.8rem;
+    }
+
+    .liste-avis {
+        gap: 28px;
+    }
+
+    .avis {
+        grid-template-columns: 96px 1fr;
+        column-gap: 16px;
+    }
+
+    .avatar {
+        width: 96px;
+        height: 96px;
+        font-size: 2.8rem;
+    }
+
+    .formulaire {
+        margin-top: 0;
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .formulaire h2 {
+        font-size: 2rem;
+        line-height: 1.5;
+    }
+}

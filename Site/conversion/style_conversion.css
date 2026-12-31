@@ -17,6 +17,11 @@ main hr {
     margin: 32px 0;
 }
 
+a {
+    color : inherit;
+    text-decoration: none;
+}
+
 h1 {
     margin: 0 0 16px;
     font-size: 1.8rem;
